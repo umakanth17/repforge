@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --rf-dark: #1b2118;
+  --rf-lime: #c9f36a;
+  --rf-offwhite: #f5f5f0;
+  --rf-ice: #dce6eb;
+  --rf-white: #ffffff;
+  --rf-muted: #4a5445;
+  --rf-border: #d6ddd2;
+}
+
+@theme inline {
+  --color-rf-dark: var(--rf-dark);
+  --color-rf-lime: var(--rf-lime);
+  --color-rf-offwhite: var(--rf-offwhite);
+  --color-rf-ice: var(--rf-ice);
+  --color-rf-muted: var(--rf-muted);
+  --color-rf-border: var(--rf-border);
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--rf-offwhite);
+  color: var(--rf-dark);
+}
+
+body {
+  background-color: var(--rf-offwhite);
+  color: var(--rf-dark);
+  font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rf-dark);
+  outline-offset: 2px;
+}
+
+.dark-surface :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--rf-lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
